@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маркеры «субъектного праздника»</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 45px 20px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f5;
+    color: #34443f;
+}
+
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-size: 30px;
+    font-weight: 600;
+    color: #405d52;
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: #84948c;
+    font-size: 15px;
+}
+
+.progress-box {
+    background: #e7eee9;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #667b70;
+    margin-bottom: 10px;
+}
+
+.progress-line {
+    height: 7px;
+    background: #d3ded7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #789c88;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+.marker-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.marker {
+    background: #ffffff;
+    border: 1px solid #e8ede9;
+    border-radius: 13px;
+    padding: 19px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 2px 8px rgba(50,70,60,0.025);
+}
+
+.marker:hover {
+    border-color: #a9c2b2;
+    transform: translateY(-2px);
+}
+
+.marker span {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.marker input {
+    display: none;
+}
+
+.check {
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+    border: 2px solid #cbd7cf;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    transition: 0.2s;
+}
+
+.marker.checked {
+    background: #f0f6f1;
+    border-color: #a7c3af;
+}
+
+.marker.checked .check {
+    background: #789c88;
+    border-color: #789c88;
+}
+
+.marker.checked .check::after {
+    content: "✓";
+}
+
+.marker.checked span {
+    color: #587362;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 28px;
+}
+
+.reset {
+    background: transparent;
+    border: 1px solid #cbd7cf;
+    color: #71847a;
+    border-radius: 9px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.reset:hover {
+    background: #e9efeb;
+}
+
+@media(max-width: 500px) {
+    body { padding: 30px 14px; }
+    .header h1 { font-size: 24px; }
+    .marker { padding: 16px; }
+    .marker span { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Маркеры «субъектного праздника»</h1>
+        <p>Отметьте присутствующие маркеры</p>
+    </div>
+
+    <div class="progress-box">
+        <div class="progress-info">
+            <span>Отмечено маркеров</span>
+            <strong id="counter">0 из 7</strong>
+        </div>
+        <div class="progress-line">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+    </div>
+
+    <div class="marker-list" id="markers">
+
+        <label class="marker">
+            <span>Детская инициатива и самостоятельность</span>
+            <input type="checkbox">
+            <div class="check"></div>
+        </label>
+
+        <label class="marker">
+            <span>Вовлечённость родителей</span>
+            <input type="checkbox">
+            <div class="check"></div>
+        </label>
+
+        <label class="marker">
+            <span>Отсутствие жёсткого сценария</span>
+            <input type="checkbox">
+            <div class="check"></div>
+        </label>
+
+        <label class="marker">
+            <span>Динамика и импровизация</span>
+            <input type="checkbox">
+            <div class="check"></div>
+        </label>
+
+        <label class="marker">
+            <span>Атмосфера доверия, сотрудничества и свободы</span>
+            <input type="checkbox">
+            <div class="check"></div>
+        </label>
+
+        <label class="marker">
+            <span>Развитие личностных качеств</span>
+            <input type="checkbox">
+            <div class="check"></div>
+        </label>
+
+    </div>
+
+    <div class="footer">
+        <button class="reset" onclick="resetAll()">
+            Сбросить отметки
+        </button>
+    </div>
+
+</div>
+
+<script>
+const markers = document.querySelectorAll('.marker');
+const counter = document.getElementById('counter');
+const progress = document.getElementById('progress');
+
+function updateProgress() {
+    let count = 0;
+
+    markers.forEach(marker => {
+        const checkbox = marker.querySelector('input');
+        marker.classList.toggle('checked', checkbox.checked);
+        if (checkbox.checked) count++;
+    });
+
+    counter.textContent = count + ' из ' + markers.length;
+    progress.style.width = (count / markers.length * 100) + '%';
+}
+
+markers.forEach(marker => {
+    marker.querySelector('input').addEventListener('change', updateProgress);
+});
+
+function resetAll() {
+    markers.forEach(marker => {
+        marker.querySelector('input').checked = false;
+    });
+    updateProgress();
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
